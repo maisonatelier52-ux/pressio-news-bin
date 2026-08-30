@@ -21,6 +21,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Business",
     author: "PRESSIO NEWS",
+    authorSlug: "pressio-news",
     date: "January 16, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae libero vel ipsum consequat tincidunt.",
@@ -40,6 +41,7 @@ export const articles: Article[] = [
       "Integer at neque sed libero malesuada tincidunt.",
     category: "Business",
     author: "PRESSIO NEWS",
+    authorSlug: "pressio-news",
     date: "January 15, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer at neque sed libero malesuada tincidunt.",
@@ -62,6 +64,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Politics",
     author: "PRESSIO NEWS",
+    authorSlug: "pressio-news",
     date: "January 14, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae libero vel ipsum consequat tincidunt.",
@@ -81,6 +84,7 @@ export const articles: Article[] = [
       "Donec vitae libero vel ipsum consequat tincidunt.",
     category: "Politics",
     author: "PRESSIO NEWS",
+    authorSlug: "pressio-news",
     date: "January 13, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -103,6 +107,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Fashion",
     author: "PRESSIO STYLE",
+    authorSlug: "pressio-style",
     date: "January 12, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae libero vel ipsum consequat tincidunt.",
@@ -122,6 +127,7 @@ export const articles: Article[] = [
       "Integer at neque sed libero malesuada tincidunt.",
     category: "Fashion",
     author: "PRESSIO STYLE",
+    authorSlug: "pressio-style",
     date: "January 11, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -144,6 +150,7 @@ export const articles: Article[] = [
       "Get the Competitive Edge with High-Performance VR Gaming Gear",
     category: "Tech",
     author: "GADGET GURU",
+    authorSlug: "gadget-guru",
     date: "January 16, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Take your virtual reality gaming experience to the next level.",
@@ -163,6 +170,7 @@ export const articles: Article[] = [
       "Level Up Your Gaming Audio with Cutting-Edge Headset Technology",
     category: "Tech",
     author: "GADGET GURU",
+    authorSlug: "gadget-guru",
     date: "January 16, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Discover the latest gaming audio technology.",
@@ -182,6 +190,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Tech",
     author: "GADGET GURU",
+    authorSlug: "gadget-guru",
     date: "January 15, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -204,6 +213,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Science",
     author: "PRESSIO SCIENCE",
+    authorSlug: "pressio-science",
     date: "January 10, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae libero vel ipsum consequat tincidunt.",
@@ -223,6 +233,7 @@ export const articles: Article[] = [
       "Donec vitae libero vel ipsum consequat tincidunt.",
     category: "Science",
     author: "PRESSIO SCIENCE",
+    authorSlug: "pressio-science",
     date: "January 9, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -245,6 +256,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Blog",
     author: "PRESSIO EDITORIAL",
+    authorSlug: "pressio-editorial",
     date: "January 8, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae libero vel ipsum consequat tincidunt.",
@@ -264,6 +276,7 @@ export const articles: Article[] = [
       "Integer at neque sed libero malesuada tincidunt.",
     category: "Blog",
     author: "PRESSIO EDITORIAL",
+    authorSlug: "pressio-editorial",
     date: "January 7, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -286,6 +299,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae libero vel ipsum consequat tincidunt. Integer at neque sed libero malesuada tincidunt.",
     category: "Review",
     author: "GADGET GURU",
+    authorSlug: "gadget-guru",
     date: "January 16, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae libero vel ipsum consequat tincidunt.",
@@ -305,6 +319,7 @@ export const articles: Article[] = [
       "Unleash Your Gaming Potential with High-Performance Gear",
     category: "Review",
     author: "GADGET GURU",
+    authorSlug: "gadget-guru",
     date: "January 16, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Build a gaming setup that delivers performance and comfort.",
@@ -324,6 +339,7 @@ export const articles: Article[] = [
       "Level Up Your Gameplay with Must-Have PlayStation Gaming Gear",
     category: "Review",
     author: "GADGET GURU",
+    authorSlug: "gadget-guru",
     date: "January 16, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Explore accessories that can transform your PlayStation setup.",
@@ -347,6 +363,7 @@ export const articles: Article[] = [
       "Unleash the Full Potential of Virtual Reality Gaming with Premium Accessories",
     category: "Smart Solutions",
     author: "GADGET GURU",
+    authorSlug: "gadget-guru",
     date: "January 16, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Get more from virtual reality gaming with premium accessories.",
@@ -369,6 +386,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Business",
     author: "PRESSIO NEWS",
+    authorSlug: "pressio-news",
     date: "January 6, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae libero vel ipsum consequat tincidunt.",
@@ -387,6 +405,7 @@ export const articles: Article[] = [
       "Donec vitae libero vel ipsum consequat tincidunt.",
     category: "Business",
     author: "PRESSIO NEWS",
+    authorSlug: "pressio-news",
     date: "January 5, 2024",
     excerpt:
       "Integer at neque sed libero malesuada tincidunt. Lorem ipsum dolor sit amet.",
@@ -405,6 +424,7 @@ export const articles: Article[] = [
       "Integer at neque sed libero malesuada tincidunt.",
     category: "Politics",
     author: "PRESSIO NEWS",
+    authorSlug: "pressio-news",
     date: "January 5, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae libero vel ipsum.",
@@ -423,6 +443,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Politics",
     author: "PRESSIO NEWS",
+    authorSlug: "pressio-news",
     date: "January 4, 2024",
     excerpt:
       "Donec vitae libero vel ipsum consequat tincidunt. Integer at neque.",
@@ -441,6 +462,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Fashion",
     author: "PRESSIO STYLE",
+    authorSlug: "pressio-style",
     date: "January 4, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -459,6 +481,7 @@ export const articles: Article[] = [
       "Discover the latest trends shaping modern fashion.",
     category: "Fashion",
     author: "PRESSIO STYLE",
+    authorSlug: "pressio-style",
     date: "January 3, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer at neque sed libero.",
@@ -477,6 +500,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Tech",
     author: "PRESSIO TECH",
+    authorSlug: "pressio-tech",
     date: "January 3, 2024",
     excerpt:
       "Donec vitae libero vel ipsum consequat tincidunt. Integer at neque sed libero.",
@@ -495,6 +519,7 @@ export const articles: Article[] = [
       "Technology continues to transform the modern digital world.",
     category: "Tech",
     author: "PRESSIO TECH",
+    authorSlug: "pressio-tech",
     date: "January 2, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -513,6 +538,7 @@ export const articles: Article[] = [
       "New digital innovations are changing everyday experiences.",
     category: "Tech",
     author: "PRESSIO TECH",
+    authorSlug: "pressio-tech",
     date: "January 1, 2024",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -531,6 +557,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Science",
     author: "PRESSIO SCIENCE",
+    authorSlug: "pressio-science",
     date: "December 31, 2023",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -549,6 +576,7 @@ export const articles: Article[] = [
       "New discoveries continue to reshape our understanding of science.",
     category: "Science",
     author: "PRESSIO SCIENCE",
+    authorSlug: "pressio-science",
     date: "December 30, 2023",
     excerpt:
       "Donec vitae libero vel ipsum consequat tincidunt.",
@@ -567,6 +595,7 @@ export const articles: Article[] = [
       "Integer at neque sed libero malesuada tincidunt.",
     category: "Science",
     author: "PRESSIO SCIENCE",
+    authorSlug: "pressio-science",
     date: "December 29, 2023",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -585,6 +614,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Blog",
     author: "PRESSIO EDITORIAL",
+    authorSlug: "pressio-editorial",
     date: "December 28, 2023",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -603,6 +633,7 @@ export const articles: Article[] = [
       "Donec vitae libero vel ipsum consequat tincidunt.",
     category: "Blog",
     author: "PRESSIO EDITORIAL",
+    authorSlug: "pressio-editorial",
     date: "December 27, 2023",
     excerpt:
       "Integer at neque sed libero malesuada tincidunt.",
@@ -621,6 +652,7 @@ export const articles: Article[] = [
       "Integer at neque sed libero malesuada tincidunt.",
     category: "Blog",
     author: "PRESSIO EDITORIAL",
+    authorSlug: "pressio-editorial",
     date: "December 26, 2023",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -639,6 +671,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Business",
     author: "PRESSIO NEWS",
+    authorSlug: "pressio-news",
     date: "December 25, 2023",
     excerpt:
       "Integer at neque sed libero malesuada tincidunt.",
@@ -657,6 +690,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Politics",
     author: "PRESSIO NEWS",
+    authorSlug: "pressio-news",
     date: "December 24, 2023",
     excerpt:
       "Donec vitae libero vel ipsum consequat tincidunt.",
@@ -675,6 +709,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Fashion",
     author: "PRESSIO STYLE",
+    authorSlug: "pressio-style",
     date: "December 23, 2023",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -696,6 +731,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Business",
     author: "PRESSIO NEWS",
+    authorSlug: "pressio-news",
     date: "December 22, 2023",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae libero vel ipsum consequat tincidunt.",
@@ -715,6 +751,7 @@ export const articles: Article[] = [
       "Integer at neque sed libero malesuada tincidunt.",
     category: "Business",
     author: "PRESSIO NEWS",
+    authorSlug: "pressio-news",
     date: "December 21, 2023",
     excerpt:
       "Donec vitae libero vel ipsum consequat tincidunt. Integer at neque sed libero malesuada tincidunt.",
@@ -738,6 +775,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Politics",
     author: "PRESSIO NEWS",
+    authorSlug: "pressio-news",
     date: "December 20, 2023",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae libero vel ipsum consequat tincidunt.",
@@ -756,6 +794,7 @@ export const articles: Article[] = [
       "Donec vitae libero vel ipsum consequat tincidunt.",
     category: "Politics",
     author: "PRESSIO NEWS",
+    authorSlug: "pressio-news",
     date: "December 19, 2023",
     excerpt:
       "Integer at neque sed libero malesuada tincidunt. Lorem ipsum dolor sit amet.",
@@ -779,6 +818,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Fashion",
     author: "PRESSIO STYLE",
+    authorSlug: "pressio-style",
     date: "December 18, 2023",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Discover the latest style trends.",
@@ -797,6 +837,7 @@ export const articles: Article[] = [
       "Integer at neque sed libero malesuada tincidunt.",
     category: "Fashion",
     author: "PRESSIO STYLE",
+    authorSlug: "pressio-style",
     date: "December 17, 2023",
     excerpt:
       "Donec vitae libero vel ipsum consequat tincidunt. Integer at neque sed libero malesuada tincidunt.",
@@ -820,6 +861,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Tech",
     author: "PRESSIO TECH",
+    authorSlug: "pressio-tech",
     date: "December 16, 2023",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. New technology continues to shape the digital world.",
@@ -839,6 +881,7 @@ export const articles: Article[] = [
       "Technology continues to transform the modern digital world.",
     category: "Tech",
     author: "PRESSIO TECH",
+    authorSlug: "pressio-tech",
     date: "December 15, 2023",
     excerpt:
       "Integer at neque sed libero malesuada tincidunt. Donec vitae libero vel ipsum consequat tincidunt.",
@@ -862,6 +905,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Science",
     author: "PRESSIO SCIENCE",
+    authorSlug: "pressio-science",
     date: "December 14, 2023",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. New discoveries continue to expand our understanding.",
@@ -880,6 +924,7 @@ export const articles: Article[] = [
       "Integer at neque sed libero malesuada tincidunt.",
     category: "Science",
     author: "PRESSIO SCIENCE",
+    authorSlug: "pressio-science",
     date: "December 13, 2023",
     excerpt:
       "Donec vitae libero vel ipsum consequat tincidunt. Lorem ipsum dolor sit amet.",
@@ -903,6 +948,7 @@ export const articles: Article[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     category: "Blog",
     author: "PRESSIO EDITORIAL",
+    authorSlug: "pressio-editorial",
     date: "December 12, 2023",
     excerpt:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae libero vel ipsum consequat tincidunt.",
@@ -921,6 +967,7 @@ export const articles: Article[] = [
       "Donec vitae libero vel ipsum consequat tincidunt.",
     category: "Blog",
     author: "PRESSIO EDITORIAL",
+    authorSlug: "pressio-editorial",
     date: "December 11, 2023",
     excerpt:
       "Integer at neque sed libero malesuada tincidunt. Lorem ipsum dolor sit amet.",
@@ -1036,3 +1083,5 @@ export const authors: Author[] = [
 export function getAuthor(slug: string) {
   return authors.find((author) => author.slug === slug);
 }
+
+
