@@ -2,15 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { categories } from "../../lib/articles";
 
-const menuItems = [
-  "Business",
-  "Politics",
-  "Fashion",
-  "Tech",
-  "Science",
-  "Blog",
-];
+const menuItems = categories;
 
 export default function MenuButton() {
   const [open, setOpen] = useState(false);

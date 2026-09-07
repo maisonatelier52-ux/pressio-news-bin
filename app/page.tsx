@@ -1,22 +1,42 @@
 import Link from "next/link";
-import { articles } from "../lib/articles";
+import type { Metadata } from "next";
+import { articles, categories, getLatestNews } from "../lib/articles";
 import MenuButton from "./components/MenuButton";
 import NewsCarousel from "./components/NewsCarousel";
 
-const heroArticle = articles[0];
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://pressio-news.example.com";
 
-const editorArticles = articles.slice(1, 4);
-const latestArticles = articles.slice(4, 10);
+export const metadata: Metadata = {
+  title: "Latest Breaking News, Business, Politics & Tech",
+  description:
+    "Live, continuously updated coverage of breaking news, business, politics, science and tech — sourced from AP, NBC, NPR and Bloomberg.",
+  alternates: { canonical: "/" },
+};
+
+/* =====================================================
+   LIVE "LATEST NEWS" WIRE ROUNDUP
+   Real, sourced headlines (AP / NBC / NPR / Bloomberg / NASA) —
+   see lib/articles.ts for full attribution on each item.
+===================================================== */
+
+const latestNews = getLatestNews();
+
+const heroArticle = latestNews[0] ?? articles[0];
+const editorArticles = latestNews.slice(1, 4);
+const breakingTicker = latestNews.slice(0, 8);
+const latestNewsGrid = latestNews.slice(0, 8);
+
+const latestArticles = articles
+  .filter((article) => article.category !== "Latest News")
+  .slice(0, 6);
+
 const popularArticles = articles.slice(0, 7);
 
-const categoryNames = [
-  "Business",
-  "Politics",
-  "Fashion",
-  "Tech",
-  "Science",
-  "Blog",
-];
+const categoryNames = categories;
+const sectionCategoryNames = categories.filter(
+  (category) => category !== "Latest News"
+);
 
 const lorem =
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae libero vel ipsum consequat tincidunt. Integer at neque sed libero malesuada tincidunt.";
@@ -61,63 +81,34 @@ function SectionHeading({
   );
 }
 
+const latestNewsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: latestNewsGrid.map((article, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    url: `${SITE_URL}/article/${article.slug}`,
+    name: article.title,
+  })),
+};
+
 export default function Home() {
   return (
     <main className="site">
+
+      {/* SEO: structured data for the live Latest News roundup */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(latestNewsJsonLd),
+        }}
+      />
 
       {/* =====================================================
           HEADER
       ===================================================== */}
 
-      <header className="header">
-
-        {/* MOBILE MENU */}
-        <MenuButton />
-
-        {/* LOGO */}
-        <Link
-          href="/"
-          className="logo"
-          aria-label="Pressio home"
-        >
-          <span className="logoMark">P</span>
-          <span className="logoText">RESSIO</span>
-        </Link>
-
-        {/* DESKTOP NAVIGATION */}
-        <nav
-          className="nav"
-          aria-label="Primary navigation"
-        >
-          {categoryNames.map((category) => (
-            <Link
-              key={category}
-              href={`/category/${makeSlug(category)}`}
-            >
-              {category}
-            </Link>
-          ))}
-        </nav>
-
-        {/* SOCIAL */}
-        <div
-          className="socials"
-          aria-label="Social links"
-        >
-          <a href="#" aria-label="Facebook">
-            f
-          </a>
-
-          <a href="#" aria-label="X">
-            𝕏
-          </a>
-
-          <a href="#" aria-label="Medium">
-            Me
-          </a>
-        </div>
-
-      </header>
+     
 
       <div className="headerLine" />
 
@@ -128,8 +119,34 @@ export default function Home() {
 
       <section className="carouselSection">
         <NewsCarousel
-          articles={articles.slice(0, 8)}
+          articles={breakingTicker}
         />
+      </section>
+
+
+      {/* =====================================================
+          BREAKING NEWS TICKER
+      ===================================================== */}
+
+      <section className="breakingBar" aria-label="Breaking news ticker">
+        <span className="breakingLabel">
+          <span className="liveDot" />
+          Live
+        </span>
+
+        <div className="breakingTrack">
+          <div className="breakingList">
+            {[...breakingTicker, ...breakingTicker].map((article, index) => (
+              <Link
+                href={`/article/${article.slug}`}
+                className="breakingItem"
+                key={`${article.slug}-${index}`}
+              >
+                {article.title}
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
 
@@ -151,6 +168,8 @@ export default function Home() {
             <img
               src={heroArticle.image}
               alt={heroArticle.title}
+              fetchPriority="high"
+              decoding="async"
             />
 
             <div className="heroOverlay" />
@@ -216,6 +235,8 @@ export default function Home() {
                 <img
                   src={article.image}
                   alt={article.title}
+                loading="lazy"
+                decoding="async"
                 />
 
               </Link>
@@ -225,6 +246,77 @@ export default function Home() {
           </div>
 
         </aside>
+
+      </section>
+
+
+      {/* =====================================================
+          LATEST NEWS — live wire roundup (AP / NBC / NPR / Bloomberg / NASA)
+      ===================================================== */}
+
+      <section className="categoryNews latestNewsSection">
+
+        <div className="sectionTop">
+
+          <SectionHeading title="Latest News" />
+
+          <Link
+            href="/category/latest-news"
+            className="viewAll"
+          >
+            View All →
+          </Link>
+
+        </div>
+
+        <div className="categoryNewsGrid">
+
+          {latestNewsGrid.map((article) => (
+
+            <Link
+              href={`/article/${article.slug}`}
+              className="categoryNewsCard"
+              key={`latest-news-${article.slug}`}
+            >
+
+              <div className="categoryNewsImage">
+
+                <img
+                  src={article.image}
+                  alt={article.title}
+                  loading="lazy"
+                  decoding="async"
+                />
+
+              </div>
+
+
+              <div className="categoryNewsContent">
+
+                <span>
+                  {article.category}
+                  {article.sourceName && (
+                    <em className="sourceTag">{article.sourceName}</em>
+                  )}
+                </span>
+
+                <h3>
+                  {article.title}
+                </h3>
+
+                <p>
+                  {article.excerpt}
+                </p>
+
+                <Meta article={article} />
+
+              </div>
+
+            </Link>
+
+          ))}
+
+        </div>
 
       </section>
 
@@ -268,6 +360,8 @@ export default function Home() {
                   <img
                     src={article.image}
                     alt={article.title}
+                  loading="lazy"
+                  decoding="async"
                   />
 
                   <span>
@@ -369,7 +463,7 @@ export default function Home() {
           CATEGORY NEWS
       ===================================================== */}
 
-      {categoryNames.map((category) => {
+      {sectionCategoryNames.map((category) => {
 
         const categoryArticles = articles
           .filter(
@@ -421,6 +515,8 @@ export default function Home() {
                     <img
                       src={article.image}
                       alt={article.title}
+                    loading="lazy"
+                    decoding="async"
                     />
 
                   </div>
@@ -468,199 +564,103 @@ export default function Home() {
         />
 
         <div className="socialGrid">
+<a
+  href="https://www.facebook.com/"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Facebook"
+  className="socialBox facebook"
+>
+  <strong>
+    f
+  </strong>
 
-          <a
-            href="#"
-            className="socialBox facebook"
-          >
+  <div>
+    <b>
+      Facebook
+    </b>
 
-            <strong>
-              f
-            </strong>
-
-            <div>
-
-              <b>
-                Facebook
-              </b>
-
-              <small>
-                Follow us
-              </small>
-
-            </div>
-
-          </a>
+    <small>
+      Follow us
+    </small>
+  </div>
+</a>
 
 
-          <a
-            href="#"
-            className="socialBox twitter"
-          >
+         <a
+  href="https://x.com/"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="X / Twitter"
+  className="socialBox twitter"
+>
+  <strong>
+    𝕏
+  </strong>
 
-            <strong>
-              𝕏
-            </strong>
+  <div>
+    <b>
+      X / Twitter
+    </b>
 
-            <div>
-
-              <b>
-                X / Twitter
-              </b>
-
-              <small>
-                Follow us
-              </small>
-
-            </div>
-
-          </a>
-
-
-          <a
-            href="#"
-            className="socialBox medium"
-          >
-
-            <strong>
-              Me
-            </strong>
-
-            <div>
-
-              <b>
-                Medium
-              </b>
-
-              <small>
-                Read more
-              </small>
-
-            </div>
-
-          </a>
+    <small>
+      Follow us
+    </small>
+  </div>
+</a>
 
 
-          <a
-            href="#"
-            className="socialBox youtube"
-          >
+           <a
+  href="https://medium.com/"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Medium"
+  className="socialBox medium"
+>
+  <strong>
+    Me
+  </strong>
 
-            <strong>
-              ▶
-            </strong>
+  <div>
+    <b>
+      Medium
+    </b>
 
-            <div>
+    <small>
+      Read more
+    </small>
+  </div>
+</a>
 
-              <b>
-                YouTube
-              </b>
 
-              <small>
-                Subscribe
-              </small>
+        <a
+  href="https://www.youtube.com/"
+  className="socialBox youtube"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="YouTube"
+>
+  <strong>
+    ▶
+  </strong>
 
-            </div>
+  <div>
+    <b>
+      YouTube
+    </b>
 
-          </a>
+    <small>
+      Subscribe
+    </small>
+  </div>
+</a>
 
         </div>
 
       </section>
 
 
-      {/* =====================================================
-          FOOTER
-      ===================================================== */}
-
-      <footer className="footer">
-
-        {/* ABOUT */}
-
-        <div className="footerAbout">
-
-          <Link
-            href="/"
-            className="footerLogo"
-          >
-
-            <span>
-              P
-            </span>
-            RESSIO
-
-          </Link>
-
-          <p>
-            {lorem}
-          </p>
-
-        </div>
-
-
-        {/* COMPANY */}
-
-        <div className="footerCompany">
-
-          <h3>
-            Company
-          </h3>
-
-          <Link href="/contact">
-            Contact
-          </Link>
-
-          <Link href="/privacy-policy">
-            Privacy Policy
-          </Link>
-
-          <Link href="/advertise">
-            Advertise
-          </Link>
-
-          <Link href="/subscribe">
-            Subscribe
-          </Link>
-
-        </div>
-
-
-        {/* SOCIAL */}
-
-        <div className="footerSocial">
-
-          <h3>
-            Follow Socials
-          </h3>
-
-          <div className="footerSocialIcons">
-
-            <a href="#">
-              f
-            </a>
-
-            <a href="#">
-              𝕏
-            </a>
-
-            <a href="#">
-              Me
-            </a>
-
-            <a href="#">
-              ▶
-            </a>
-
-          </div>
-
-          <p>
-            {lorem}
-          </p>
-
-        </div>
-
-      </footer>
-
+      
     </main>
   );
 }

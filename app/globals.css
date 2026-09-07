@@ -26,14 +26,14 @@ a { color: inherit; text-decoration: none; }
   min-height: 100vh;
   width: min(100%, 1386px);
   margin: 0 auto;
-  padding: 0 30px 80px;
+  padding: 0 30px 0px;
   overflow: hidden;
 }
 
 .header {
   height: 64px;
   display: grid;
-  grid-template-columns: 220px 1fr 220px;
+  grid-template-columns: 158px 1fr 220px;
   align-items: center;
 }
 
@@ -303,6 +303,8 @@ a { color: inherit; text-decoration: none; }
   gap: 35px;
   height: 100%;
   align-items: center;
+  
+
 }
 
 .nav a {
@@ -329,6 +331,7 @@ a { color: inherit; text-decoration: none; }
   justify-content: flex-end;
   gap: 12px;
   align-items: center;
+  margin-right: 51px;
 }
 
 .socialIcon {
@@ -341,12 +344,12 @@ a { color: inherit; text-decoration: none; }
   font-size: 19px;
 }
 
-.headerLine {
+/* .headerLine {
   height: 1px;
   background: #292929;
   margin-left: 375px;
   margin-bottom: 27px;
-}
+} */
 
 .content {
   display: grid;
@@ -2333,13 +2336,14 @@ h1, h2, p { margin-top: 0; }
 
 .newsSectionHeading h2 {
   margin: 0;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 700;
 }
 
 .newsSectionHeading.light h2 {
   color: #fff;
 }
+
 
 
 /* =========================================================
@@ -5322,4 +5326,472 @@ margin-left: 45px;
     height: 250px;
   }
 
+}
+/* =====================================================
+   LATEST NEWS / BREAKING TICKER (added for live wire roundup)
+===================================================== */
+
+.breakingBar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 18px 0 6px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0b0b0b;
+  overflow: hidden;
+}
+
+.breakingLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  background: var(--mint);
+  color: #04140f;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff3b3b;
+  animation: liveDotPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes liveDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+.breakingTrack {
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.breakingList {
+  display: flex;
+  gap: 48px;
+  width: max-content;
+  animation: breakingScroll 38s linear infinite;
+}
+
+.breakingBar:hover .breakingList {
+  animation-play-state: paused;
+}
+
+@keyframes breakingScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.breakingItem {
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.breakingItem:hover {
+  color: var(--mint);
+}
+
+.sourceTag {
+  display: inline-block;
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--mint);
+  border: 1px solid var(--mint);
+  padding: 2px 7px;
+  border-radius: 20px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.readSource {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.readSource:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.latestNewsSection .categoryNewsContent > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+@media (max-width: 720px) {
+  .breakingBar {
+    padding: 8px 12px;
+  }
+
+  .breakingLabel span:last-child {
+    display: none;
+  }
+}
+
+/* ==============================
+   CONTENT PAGES
+================================ */
+
+.contentPage {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 90px 30px 120px;
+}
+
+.contentHeader {
+  max-width: 800px;
+  margin-bottom: 65px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 40px;
+}
+
+.contentEyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.contentHeader h1 {
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1;
+  margin: 0 0 25px;
+  font-weight: 800;
+}
+
+.contentHeader p {
+  font-size: 19px;
+  line-height: 1.7;
+  color: #666;
+  max-width: 700px;
+}
+
+.contentBody {
+  max-width: 800px;
+}
+
+.contentBody h2 {
+  font-size: 27px;
+  margin: 45px 0 15px;
+}
+
+.contentBody p {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #555;
+}
+
+
+/* ==============================
+   SUBSCRIBE
+================================ */
+
+.subscribeBox {
+  max-width: 800px;
+  padding: 45px;
+  border: 1px solid #ddd;
+  background: #f8f8f6;
+}
+
+.subscribeBox h2 {
+  font-size: 32px;
+  margin: 0 0 15px;
+}
+
+.subscribeBox p {
+  color: #666;
+  line-height: 1.8;
+}
+
+.subscribeForm {
+  display: flex;
+  gap: 10px;
+  margin: 30px 0 15px;
+}
+
+.subscribeForm input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid #ccc;
+  background: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.subscribeForm input:focus {
+  border-color: #111;
+}
+
+.subscribeForm button {
+  padding: 16px 25px;
+  background: #111;
+  color: white;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.subscribeForm button:hover {
+  opacity: 0.85;
+}
+
+.subscribeBox small {
+  color: #777;
+}
+
+
+/* ==============================
+   MOBILE
+================================ */
+
+@media (max-width: 768px) {
+
+  .contentPage {
+    padding: 55px 20px 80px;
+  }
+
+  .contentHeader {
+    margin-bottom: 40px;
+  }
+
+  .contentHeader h1 {
+    font-size: 44px;
+  }
+
+  .contentBody h2 {
+    font-size: 24px;
+  }
+
+  .contentBody p {
+    font-size: 16px;
+  }
+
+  .subscribeBox {
+    padding: 28px 22px;
+  }
+
+  .subscribeForm {
+    flex-direction: column;
+  }
+
+  .subscribeForm button {
+    width: 100%;
+  }
+
+}
+
+
+.pressioFooter {
+  margin-top: 60px;
+  border-top: 1px solid #e5e5e5;
+  background: black;
+  color: white;
+}
+
+.pressioFooterSubscribe {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 55px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.pressioFooterLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.pressioFooterSubscribe h2 {
+  margin: 8px 0;
+  font-size: 30px;
+}
+
+.pressioFooterSubscribe p {
+  max-width: 600px;
+  margin: 0;
+  color: #e0d9d9;
+  line-height: 1.6;
+}
+
+.pressioSubscribeForm {
+  display: flex;
+  min-width: 420px;
+}
+
+.pressioSubscribeForm input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ccc;
+  background: #fff;
+  outline: none;
+}
+
+.pressioSubscribeForm button {
+  padding: 15px 22px;
+  border: 1px solid #111;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.pressioFooterMain {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 55px 25px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 50px;
+}
+
+.pressioFooterLogo {
+  display: inline-block;
+  font-size: 27px;
+  font-weight: 800;
+  color: #fffefe;
+  text-decoration: none;
+}
+
+.pressioFooterLogo span {
+  font-weight: 900;
+  color: red;
+  font-size: 50px;
+}
+
+.pressioFooterAbout p {
+  max-width: 430px;
+  color: #fefafa;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.pressioFooterLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pressioFooterLinks h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.pressioFooterLinks a {
+  color: #fffcfc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.pressioFooterLinks a:hover {
+  color: #000;
+}
+
+.pressioFooterBottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 25px;
+  border-top: 1px solid #e5e5e5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  color: #f3efef;
+  font-size: 13px;
+}
+
+.pressioFooterSocial {
+  display: flex;
+  gap: 8px;
+}
+
+.pressioFooterSocial a {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ddd;
+  color: #f4eeee;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.pressioFooterSocial a:hover {
+  background: #111;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .pressioFooterSubscribe {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pressioSubscribeForm {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .pressioFooterMain {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+  }
+
+  .pressioFooterAbout {
+    grid-column: 1 / -1;
+  }
+
+  .pressioFooterBottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .pressioFooterMain {
+    grid-template-columns: 1fr;
+  }
+
+  .pressioFooterSubscribe h2 {
+    font-size: 24px;
+  }
+
+  .pressioSubscribeForm {
+    flex-direction: column;
+    gap: 8px;
+  }
 }

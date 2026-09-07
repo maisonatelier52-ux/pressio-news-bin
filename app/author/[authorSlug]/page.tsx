@@ -3,8 +3,12 @@ import { notFound } from "next/navigation";
 import {
   articles,
   authors,
+  categories,
   getAuthor,
 } from "../../../lib/articles";
+
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://pressio-news.example.com";
 
 type Props = {
   params: Promise<{
@@ -25,13 +29,28 @@ export async function generateMetadata({ params }: Props) {
 
   if (!author) {
     return {
-      title: "Author Not Found | PRESSIO",
+      title: "Author Not Found",
     };
   }
 
+  const url = `${SITE_URL}/author/${author.slug}`;
+
   return {
-    title: `${author.name} | PRESSIO`,
+    title: author.name,
     description: author.bio,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "profile",
+      url,
+      title: author.name,
+      description: author.bio,
+      images: [{ url: author.image, width: 600, height: 600, alt: author.name }],
+    },
+    twitter: {
+      card: "summary",
+      title: author.name,
+      description: author.bio,
+    },
   };
 }
 
@@ -50,75 +69,31 @@ export default async function AuthorPage({
     (article) => article.authorSlug === author.slug
   );
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@type": "Person",
+      name: author.name,
+      description: author.bio,
+      image: author.image,
+      jobTitle: author.role,
+      url: `${SITE_URL}/author/${author.slug}`,
+    },
+  };
+
   return (
     <main className="site authorSite">
 
-      {/* =====================================================
-          HEADER
-      ===================================================== */}
+      {/* SEO: structured data for this author profile */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd),
+        }}
+      />
 
-      <header className="header">
-
-        <button
-          className="mobileMenu"
-          aria-label="Open menu"
-        >
-          ☰
-        </button>
-
-        <Link
-          href="/"
-          className="logo"
-          aria-label="PRESSIO Home"
-        >
-          <span className="logoMark">P</span>
-          <span className="logoText">RESSIO</span>
-        </Link>
-
-        <nav
-          className="nav"
-          aria-label="Primary navigation"
-        >
-          <Link href="/category/business">
-            Business
-          </Link>
-
-          <Link href="/category/politics">
-            Politics
-          </Link>
-
-          <Link href="/category/fashion">
-            Fashion
-          </Link>
-
-          <Link href="/category/tech">
-            Tech
-          </Link>
-
-          <Link href="/category/science">
-            Science
-          </Link>
-
-          <Link href="/category/blog">
-            Blog
-          </Link>
-        </nav>
-
-        <div className="socials">
-          <a href="#" aria-label="Facebook">
-            f
-          </a>
-
-          <a href="#" aria-label="X">
-            𝕏
-          </a>
-
-          <a href="#" aria-label="Medium">
-            Me
-          </a>
-        </div>
-
-      </header>
+      
 
       <div className="headerLine" />
 
@@ -133,6 +108,8 @@ export default async function AuthorPage({
           <img
             src={author.image}
             alt={author.name}
+          loading="lazy"
+          decoding="async"
           />
 
         </div>
@@ -238,6 +215,8 @@ export default async function AuthorPage({
                   <img
                     src={article.image}
                     alt={article.title}
+                  loading="lazy"
+                  decoding="async"
                   />
 
                   <span>
@@ -280,86 +259,7 @@ export default async function AuthorPage({
 
       </section>
 
-      {/* =====================================================
-          FOOTER
-      ===================================================== */}
-
-      <footer className="footer">
-
-        <div className="footerAbout">
-
-          <Link
-            href="/"
-            className="footerLogo"
-          >
-            <span>P</span>RESSIO
-          </Link>
-
-          <p>
-            Independent stories, ideas and
-            perspectives from the PRESSIO newsroom.
-          </p>
-
-        </div>
-
-        <div className="footerCompany">
-
-          <h3>
-            Company
-          </h3>
-
-          <Link href="/contact">
-            Contact
-          </Link>
-
-          <Link href="/privacy-policy">
-            Privacy Policy
-          </Link>
-
-          <Link href="/advertise">
-            Advertise
-          </Link>
-
-          <Link href="/subscribe">
-            Subscribe
-          </Link>
-
-        </div>
-
-        <div className="footerSocial">
-
-          <h3>
-            Follow Socials
-          </h3>
-
-          <div className="footerSocialIcons">
-
-            <a href="#">
-              f
-            </a>
-
-            <a href="#">
-              𝕏
-            </a>
-
-            <a href="#">
-              Me
-            </a>
-
-            <a href="#">
-              ▶
-            </a>
-
-          </div>
-
-          <p>
-            Stay connected with the latest
-            stories and updates.
-          </p>
-
-        </div>
-
-      </footer>
+      
 
     </main>
   );

@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 
 import {
   articles,
+  categories,
   getArticle,
+  getAuthor,
 } from "../../../lib/articles";
 
-import {
-  authors,
-  getAuthor,
-} from "../../../lib/authors";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://pressio-news.example.com";
 
 type Props = {
   params: Promise<{
@@ -40,13 +40,49 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: "Article Not Found | Pressio",
+      title: "Article Not Found",
     };
   }
 
+  const url = `${SITE_URL}/article/${article.slug}`;
+
   return {
-    title: `${article.title} | Pressio`,
+    title: article.title,
     description: article.excerpt,
+    alternates: {
+      canonical: url,
+    },
+    keywords: [
+      article.category,
+      article.author,
+      "news",
+      "latest news",
+      article.title,
+    ],
+    openGraph: {
+      type: "article",
+      url,
+      title: article.title,
+      description: article.excerpt,
+      siteName: "Pressio",
+      publishedTime: article.isoDate,
+      authors: [article.author],
+      section: article.category,
+      images: [
+        {
+          url: article.image,
+          width: 1200,
+          height: 630,
+          alt: article.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.excerpt,
+      images: [article.image],
+    },
   };
 }
 
@@ -96,91 +132,50 @@ export default async function ArticlePage({
     )
     .slice(0, 3);
 
+  /* JSON-LD STRUCTURED DATA (NewsArticle) */
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: article.title,
+    description: article.excerpt,
+    image: [article.image],
+    datePublished: article.isoDate ?? article.date,
+    dateModified: article.isoDate ?? article.date,
+    author: {
+      "@type": "Organization",
+      name: article.author,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Pressio",
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/favicon.ico`,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/article/${article.slug}`,
+    },
+    articleSection: article.category,
+    ...(article.sourceUrl
+      ? { isBasedOn: article.sourceUrl }
+      : {}),
+  };
+
   return (
     <main className="site detailSite">
 
-      {/* =====================================================
-          HEADER
-      ===================================================== */}
+      {/* SEO: structured data for this article */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd),
+        }}
+      />
 
-      <header className="header">
-
-        {/* LOGO */}
-
-        <Link
-          href="/"
-          className="logo"
-          aria-label="Pressio home"
-        >
-          <span className="logoMark">
-            P
-          </span>
-
-          <span className="logoText">
-            RESSIO
-          </span>
-        </Link>
-
-        {/* NAVIGATION */}
-
-        <nav
-          className="nav"
-          aria-label="Primary navigation"
-        >
-          <Link href="/category/business">
-            Business
-          </Link>
-
-          <Link href="/category/politics">
-            Politics
-          </Link>
-
-          <Link href="/category/fashion">
-            Fashion
-          </Link>
-
-          <Link href="/category/tech">
-            Tech
-          </Link>
-
-          <Link href="/category/science">
-            Science
-          </Link>
-
-          <Link href="/category/blog">
-            Blog
-          </Link>
-        </nav>
-
-        {/* SOCIALS */}
-
-        <div
-          className="socials"
-          aria-label="Social links"
-        >
-          <a
-            href="#"
-            aria-label="Facebook"
-          >
-            f
-          </a>
-
-          <a
-            href="#"
-            aria-label="X"
-          >
-            𝕏
-          </a>
-
-          <a
-            href="#"
-            aria-label="Medium"
-          >
-            Me
-          </a>
-        </div>
-
-      </header>
+      
 
       <div className="headerLine" />
 
@@ -289,6 +284,8 @@ export default async function ArticlePage({
           <img
             src={article.image}
             alt={article.title}
+            fetchPriority="high"
+            decoding="async"
           />
 
         </div>
@@ -352,6 +349,18 @@ export default async function ArticlePage({
               )
             )}
 
+            {article.sourceName && article.sourceUrl && (
+              <a
+                href={article.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="readSource"
+              >
+                Read full coverage at {article.sourceName}
+                <span>↗</span>
+              </a>
+            )}
+
           </div>
 
         </div>
@@ -368,6 +377,8 @@ export default async function ArticlePage({
               <img
                 src={author.image}
                 alt={author.name}
+              loading="lazy"
+              decoding="async"
               />
 
             </div>
@@ -479,6 +490,8 @@ export default async function ArticlePage({
                       <img
                         src={related.image}
                         alt={related.title}
+                      loading="lazy"
+                      decoding="async"
                       />
 
                       <span>
@@ -527,83 +540,7 @@ export default async function ArticlePage({
 
       </article>
 
-      {/* =====================================================
-          FOOTER
-      ===================================================== */}
-
-      <footer className="footer">
-
-        <div className="footerAbout">
-
-          <Link
-            href="/"
-            className="footerLogo"
-          >
-            <span>P</span>
-            RESSIO
-          </Link>
-
-          <p>
-            Independent stories, ideas and
-            perspectives from Pressio.
-          </p>
-
-        </div>
-
-        <div className="footerCompany">
-
-          <h3>
-            Company
-          </h3>
-
-          <Link href="/contact">
-            Contact
-          </Link>
-
-          <Link href="/privacy-policy">
-            Privacy Policy
-          </Link>
-
-          <Link href="/advertise">
-            Advertise
-          </Link>
-
-          <Link href="/subscribe">
-            Subscribe
-          </Link>
-
-        </div>
-
-        <div className="footerSocial">
-
-          <h3>
-            Follow Socials
-          </h3>
-
-          <div className="footerSocialIcons">
-
-            <a href="#">
-              f
-            </a>
-
-            <a href="#">
-              𝕏
-            </a>
-
-            <a href="#">
-              Me
-            </a>
-
-          </div>
-
-          <p>
-            Stay connected with the latest
-            news and updates.
-          </p>
-
-        </div>
-
-      </footer>
+      
 
     </main>
   );

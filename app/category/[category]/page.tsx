@@ -8,10 +8,52 @@ type Props = {
   }>;
 };
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://pressio-news.example.com";
+
+function categoryDescription(categoryName: string) {
+  return categoryName === "Latest News"
+    ? "The latest breaking news, updated continuously — politics, business, science and world stories sourced from AP, NBC, NPR and Bloomberg."
+    : `The latest ${categoryName} news, stories and updates from the Pressio newsroom.`;
+}
+
 export function generateStaticParams() {
   return categories.map((category) => ({
     category: category.toLowerCase().replaceAll(" ", "-"),
   }));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { category } = await params;
+
+  const categoryName = categories.find(
+    (item) => item.toLowerCase().replaceAll(" ", "-") === category
+  );
+
+  if (!categoryName) {
+    return { title: "Category Not Found" };
+  }
+
+  const url = `${SITE_URL}/category/${category}`;
+  const description = categoryDescription(categoryName);
+
+  return {
+    title: `${categoryName} News`,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      url,
+      title: `${categoryName} News`,
+      description,
+      siteName: "Pressio",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${categoryName} News`,
+      description,
+    },
+  };
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -58,67 +100,7 @@ export default async function CategoryPage({ params }: Props) {
           HEADER
       ================================================== */}
 
-      <header className="header">
-
-        <Link
-          href="/"
-          className="logo"
-          aria-label="PRESSIO Home"
-        >
-          <span
-            className="logoMark"
-            style={{ color: "red" }}
-          >
-            P
-          </span>
-
-          <span className="logoText">
-            RESSIO
-          </span>
-        </Link>
-
-
-        <nav
-          className="nav"
-          aria-label="Primary navigation"
-        >
-
-          {categories.map((item) => (
-            <Link
-              key={item}
-              href={`/category/${item
-                .toLowerCase()
-                .replaceAll(" ", "-")}`}
-              className={
-                item === categoryName
-                  ? "active"
-                  : ""
-              }
-            >
-              {item}
-            </Link>
-          ))}
-
-        </nav>
-
-
-        <div className="socials">
-
-          <a href="#" aria-label="Facebook">
-            f
-          </a>
-
-          <a href="#" aria-label="X">
-            𝕏
-          </a>
-
-          <a href="#" aria-label="Medium">
-            Me
-          </a>
-
-        </div>
-
-      </header>
+   
 
 
       <div className="headerLine" />
@@ -164,12 +146,7 @@ export default async function CategoryPage({ params }: Props) {
 
 
           <p>
-            Lorem ipsum dolor sit amet,
-            consectetur adipiscing elit.
-            Donec vitae libero vel ipsum
-            consequat tincidunt. Integer at
-            neque sed libero malesuada
-            tincidunt.
+            {categoryDescription(categoryName!)}
           </p>
 
         </div>
@@ -221,12 +198,7 @@ export default async function CategoryPage({ params }: Props) {
 
 
             <p>
-              Lorem ipsum dolor sit amet,
-              consectetur adipiscing elit.
-              Donec vitae libero vel ipsum
-              consequat tincidunt. Integer at
-              neque sed libero malesuada
-              tincidunt.
+              {featuredArticle.excerpt}
             </p>
 
 
@@ -319,10 +291,7 @@ export default async function CategoryPage({ params }: Props) {
 
 
                   <p>
-                    Lorem ipsum dolor sit amet,
-                    consectetur adipiscing elit.
-                    Donec vitae libero vel ipsum
-                    consequat tincidunt.
+                    {article.excerpt}
                   </p>
 
 
@@ -457,93 +426,7 @@ export default async function CategoryPage({ params }: Props) {
       </section>
 
 
-      {/* ==================================================
-          FOOTER
-      ================================================== */}
-
-      <footer className="footer">
-
-        <div className="footerAbout">
-
-          <Link
-            href="/"
-            className="footerLogo"
-          >
-            <span style={{ color: "red" }}>
-              P
-            </span>
-            RESSIO
-          </Link>
-
-          <p>
-            Lorem ipsum dolor sit amet,
-            consectetur adipiscing elit.
-            Donec vitae libero vel ipsum
-            consequat tincidunt.
-            Integer at neque sed libero
-            malesuada tincidunt.
-          </p>
-
-        </div>
-
-
-        <div className="footerCompany">
-
-          <h3>
-            Company
-          </h3>
-
-          <Link href="/contact">
-            Contact
-          </Link>
-
-          <Link href="/privacy-policy">
-            Privacy Policy
-          </Link>
-
-          <Link href="/advertise">
-            Advertise
-          </Link>
-
-          <Link href="/subscribe">
-            Subscribe
-          </Link>
-
-        </div>
-
-
-        <div className="footerSocial">
-
-          <h3>
-            Follow Socials
-          </h3>
-
-          <div className="footerSocialIcons">
-
-            <a href="#">
-              f
-            </a>
-
-            <a href="#">
-              𝕏
-            </a>
-
-            <a href="#">
-              Me
-            </a>
-
-          </div>
-
-          <p>
-            Lorem ipsum dolor sit amet,
-            consectetur adipiscing elit.
-            Stay connected with the latest
-            news and updates.
-          </p>
-
-        </div>
-
-      </footer>
+      
 
     </main>
   );
